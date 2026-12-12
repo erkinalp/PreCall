@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! RDPGFX-compatible graphics PDUs ([MS-RDPEGFX] §2.2).
 //!
 //! Frame data is transported on the `GFXRDP` channel using the exact wire

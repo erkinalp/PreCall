@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Client authentication for the broker.
 //!
 //! Runs *inside* the TLS 1.3 session — the channel is already confidential,

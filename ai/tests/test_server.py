@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Service tests — run against the deterministic hash backend so they pass
 without model downloads (the model path is exercised in CI only when the
 ai-cpu extra is installed)."""

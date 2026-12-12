@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Background enrichment: pull captures out of the metadata database, embed
 //! their OCR text into `SemanticTextStore.db` and their stored screenshot into
 //! `SemanticImageStore.db`, extract topics (when the AI service is attached),

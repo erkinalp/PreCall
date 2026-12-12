@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 

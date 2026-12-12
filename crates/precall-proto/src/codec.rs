@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Multiplexed virtual-channel framing.
 //!
 //! Real RDP splits traffic across static/dynamic virtual channels inside the

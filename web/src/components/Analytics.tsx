@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 import { useEffect, useState } from "react";
 import { appAnalytics, webAnalytics, AppDwell, WebDwell } from "../api";
 

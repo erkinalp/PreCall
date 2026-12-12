@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Metadata records mirroring Windows Recall's `ukg.db` schema.
 //!
 //! Serialized as JSON on the `PCMETA` channel. Field names and semantics match

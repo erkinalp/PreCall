@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Headless Precall client used for end-to-end tests and demos.
 //!
 //! Generates synthetic JPEG "screenshots", drives the exact same wire

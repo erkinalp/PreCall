@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! API authentication — the single authn module for the HTTP surface.
 //!
 //! Bearer-token check; tokens arrive hashed in `ApiState` (SHA-256 digests —

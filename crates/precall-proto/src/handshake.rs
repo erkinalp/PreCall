@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Connection handshake.
 //!
 //! Stands in for the X.224/MCS/NLA negotiation phases of a real RDP

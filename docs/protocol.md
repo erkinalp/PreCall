@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # Precall Wire Protocol
 
 The capture channel is a **reverse RDP-style connection**: the client workstation

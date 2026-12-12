@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! At-rest envelope encryption (AES-256-GCM).
 //!
 //! Applied to object-store payloads so screenshots on disk are ciphertext —

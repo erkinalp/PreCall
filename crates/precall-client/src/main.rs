@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! `precall-client` — capture agent CLI.
 //!
 //!   run                 capture + stream (console mode)

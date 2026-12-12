@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! BGRA → JPEG encoding for the wire (`RDPGFX_CODECID_JPEG`).
 
 use crate::ClientError;

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Text/image embedding providers.
 //!
 //! * `Http` — calls the Python AI pipeline (`precall-ai`), which wraps the

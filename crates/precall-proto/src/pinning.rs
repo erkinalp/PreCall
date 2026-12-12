@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Certificate-pinning TLS client config.
 //!
 //! Precall clients pin the broker's certificate by SHA-256 fingerprint rather

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Precall connection broker — the server half of the reverse-capture pair.
 //!
 //! Listens on TLS 1.3, authenticates clients (PSK / machine certificate /
