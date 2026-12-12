@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Central AI service (embeddings / topics / whisper). This is where the
 # "inference at a central server" counterfactual actually happens.
 FROM python:3.12-slim AS base

@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Server-side capture broker: TLS listener + ingestion + per-client stores.
 FROM rust:1-bookworm AS build
 WORKDIR /src

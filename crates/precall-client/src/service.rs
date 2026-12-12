@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Windows service host. `precall-client install-service` registers with SCM;
 //! the service entrypoint is `ffi_service_main` below, which delegates to the
 //! same `run()` used by console mode.

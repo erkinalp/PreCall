@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Precall reverse-capture wire protocol.
 //!
 //! The client (a Windows 11 workstation) initiates a connection *to* the

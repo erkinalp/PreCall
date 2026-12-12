@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! HTTP surface test: seed a client store → serve the router in-proc →
 //! exercise timeline/search/snapshot/regions/apps/clients + auth rejection.
 

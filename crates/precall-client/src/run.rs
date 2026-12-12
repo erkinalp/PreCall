@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! The capture loop. Owns the reconnect/backoff policy and ties together
-//! dxgi → privacy → jpeg → ocr → meta → session.
+//! capture → privacy → jpeg → ocr → meta → session.
 
 use crate::audio::spawn_loopback;
 use crate::config::ClientConfig;
-use crate::dxgi::spawn_capture;
+use crate::capture::{spawn_capture, CaptureFrame};
 use crate::jpeg::encode_jpeg;
 use crate::meta::{browser_url, explorer_paths, foreground_meta, is_protected_window};
 use crate::ocr::ocr_bgra;
@@ -32,9 +32,22 @@ pub async fn run(cfg: ClientConfig, mut stop: watch::Receiver<bool>) -> Result<(
     let exclusions = Exclusions::new(&cfg.excluded_processes, &cfg.excluded_domains);
     let audio_stop = Arc::new(AtomicBool::new(false));
 
+    // A capture agent that quietly records screenshots with no text is a Recall
+    // substitute that lost Click-to-Do without saying so. The engine is a system
+    // component — `Windows.Media.Ocr` on Windows 11, absent on an NT system that
+    // does not implement it — so say it once and keep capturing. `precall-probe`
+    // carries the full report.
+    if cfg.enable_ocr && !crate::ocr::available() {
+        tracing::warn!(
+            "Windows.Media.Ocr is unavailable: captures carry no OCR regions, so \
+             Click-to-Do has no text. Capturing continues; run `precall-probe` for \
+             the capability report."
+        );
+    }
+
     // Capture + audio threads live for the whole run; frames buffer in
     // their channels while we're reconnecting.
-    let frame_rx = spawn_capture(0);
+    let frame_rx = spawn_capture(0, cfg.capture_interval_ms);
     let audio_rx = if cfg.enable_audio {
         Some(spawn_loopback(audio_stop.clone()))
     } else {
@@ -42,7 +55,7 @@ pub async fn run(cfg: ClientConfig, mut stop: watch::Receiver<bool>) -> Result<(
     };
 
     // Bridge std::mpsc → tokio without blocking the runtime.
-    let (frame_tx, mut frame_chan) = tokio::sync::mpsc::channel::<crate::dxgi::CaptureFrame>(4);
+    let (frame_tx, mut frame_chan) = tokio::sync::mpsc::channel::<CaptureFrame>(4);
     let (audio_tx, mut audio_chan) =
         tokio::sync::mpsc::channel::<crate::audio::AudioChunk>(8);
     let frame_bridge = tokio::task::spawn_blocking(move || loop {
@@ -107,7 +120,7 @@ pub async fn run(cfg: ClientConfig, mut stop: watch::Receiver<bool>) -> Result<(
             tokio::time::interval(std::time::Duration::from_millis(cfg.capture_interval_ms.max(200)));
         let mut hb_tick =
             tokio::time::interval(std::time::Duration::from_millis(conn.hello.heartbeat_interval_ms.max(5000) as u64));
-        let mut latest_frame: Option<crate::dxgi::CaptureFrame> = None;
+        let mut latest_frame: Option<CaptureFrame> = None;
         let mut pending: std::collections::VecDeque<u64> = std::collections::VecDeque::new();
 
         loop {

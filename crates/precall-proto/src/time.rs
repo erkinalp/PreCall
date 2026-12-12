@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! FILETIME helpers shared by client (writer) and broker (reader).
 
 /// 100ns ticks between 1601-01-01 and 1970-01-01 (the FILETIME epoch delta).

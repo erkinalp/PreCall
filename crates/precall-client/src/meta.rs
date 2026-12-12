@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Foreground-window metadata — the ukg.db-side of a capture.
 //!
 //! Window identity comes from the Win32 windowing APIs; the process/AUMID

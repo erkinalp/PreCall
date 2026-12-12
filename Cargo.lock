@@ -1470,6 +1470,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "precall-probe"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "precall-client",
+ "serde_json",
+]
+
+[[package]]
 name = "precall-proto"
 version = "0.1.0"
 dependencies = [

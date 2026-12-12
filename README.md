@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: GPL-2.0-only -->
+<!-- SPDX-License-Identifier: GPL-2.0-or-later -->
 # PreCall
 
 **Windows Recall the way people think it works.**
@@ -20,6 +20,7 @@ uplink upgrade.
 | `crates/precall-broker` | Rust | TLS 1.3 listener, PSK/cert/NTLM auth, frame+metadata ingestion |
 | `crates/precall-api` | Rust | REST + WebSocket query surface (timeline, hybrid search, relaunch, analytics, export, wipe) |
 | `crates/precall-client` | Rust | Windows capture service: DXGI frames, WASAPI loopback, WinRT OCR, UIA URL/file extraction, privacy gates |
+| `crates/precall-probe` | Rust | Capability report: which Windows 10/11 APIs this system implements |
 | `crates/precall-mock` | Rust | Headless client for end-to-end tests |
 | `ai/` | Python | Central inference: embeddings, topics, whisper (`/embed/*`, `/topics`, `/transcribe`) |
 | `web/` | React/TS | Recall-style UI: Timeline, Search, Analytics, live captures, Click-to-Do overlays |
@@ -55,6 +56,28 @@ pin, not the CA store.
 Privacy gates run **on the client before upload**: process/domain exclusion
 lists, protected-window detection (display affinity), pause/resume via the
 server control channel.
+
+### LiberNT (and other NT systems)
+
+The client is written against Windows 10/11 but does not assume it: it opens
+DXGI Desktop Duplication, requires that duplicator to deliver a frame, and
+falls back to GDI screen reads (the composited desktop) when it does not. The
+choice is logged, and `precall-probe` reports every capability the client can
+degrade on without needing a broker:
+
+```powershell
+precall-probe                     # table: capture backend, OCR, UIA, WASAPI, SCM
+precall-probe --json              # the same, machine readable
+precall-probe --require-capture   # exit 1 when there is no capture path
+```
+
+On [LiberNT](https://github.com/LiberNT/LiberNT) — a Windows 11-compatible NT
+operating system that ships no Recall — this is what makes PreCall its Recall
+substitute. `docs/libernt.md` carries the API matrix with the evidence from the
+LiberNT tree, the license reasoning, the verification plan, and the one real
+gap (LiberNT has no `Windows.Media.Ocr`, so Click-to-Do text is missing while
+capture, timeline and search work). `integration/libernt/` holds the files to
+carry into that tree.
 
 ## API surface (`/api/v1`)
 
@@ -135,11 +158,12 @@ different ids.)
 ## Repo layout
 
 ```
-crates/        Rust workspace (proto → store → broker/api/client/mock)
+crates/        Rust workspace (proto → store → broker/api/client/probe/mock)
 ai/            Python inference service (uv; extras: ai-cpu, ai-cuda, ai-rocm, whisper)
 web/           React + Vite frontend
 deploy/        Dockerfiles for the server tier
-docs/          architecture.md (design doc) + protocol.md (wire spec)
+docs/          architecture.md (design doc), protocol.md (wire spec), libernt.md (port)
+integration/    files to carry into another tree (libernt/)
 docker-compose.yml
 ```
 
@@ -158,4 +182,4 @@ Linux-compatible crates.
 
 ## License
 
-GPL-2.0-only. See `LICENSE`.
+GPL-2.0-or-later. See `LICENSE`.

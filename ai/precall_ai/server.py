@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-2.0-or-later
 """FastAPI service: /embed/text, /embed/image, /embed/image-text, /topics,
 /transcribe, /health.
 

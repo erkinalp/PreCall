@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Virtual channel identifiers.
 //!
 //! In real RDP, `GFXRDP` rides a static virtual channel while the Precall

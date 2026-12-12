@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! End-to-end: real TLS socket, real handshake, real ingestion, real sqlite.
 
 use precall_broker::{tls, Broker, BrokerConfig};

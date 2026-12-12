@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Transport session: TLS → handshake → channel mux. Mirrors the broker's
 //! wire format exactly (same `precall-proto` codec on both ends).
 

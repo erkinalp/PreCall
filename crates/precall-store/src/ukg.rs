@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! `ukg.db` — the Recall-compatible metadata database.
 //!
 //! Table and column names match Windows Recall exactly; Precall-only state

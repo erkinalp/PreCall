@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! WASAPI loopback capture → interleaved PCM16. Runs on a dedicated thread;
 //! chunks (1s) flow out over std::mpsc. The wire header declares codec
 //! `pcm16` (Opus encoding is a future codec upgrade — the channel layout

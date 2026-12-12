@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Client configuration — CLI/env first, persistent values under
 //! `HKCU\Software\Precall` (enrollment writes once, service reads every boot).
 

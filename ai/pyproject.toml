@@ -2,7 +2,7 @@
 name = "precall-ai"
 version = "0.1.0"
 description = "Precall AI pipeline: text/image embeddings, topics, transcription for Precall captures"
-license = { text = "GPL-2.0-only" }
+license = { text = "GPL-2.0-or-later" }
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115",

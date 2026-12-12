@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! `ukg.db` schema — identical table/column names to Windows Recall, plus
 //! Precall's own sync/config/tenancy tables (all `Precall*`-prefixed so the
 //! Recall-compatible surface stays pristine).

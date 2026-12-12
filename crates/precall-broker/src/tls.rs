@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! TLS plumbing for the broker + self-signed certificate generation for
 //! development and tests.
 

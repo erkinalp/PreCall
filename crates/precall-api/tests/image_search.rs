@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Image-space tests: the `SemanticImageStore.db` leg of the pipeline.
 //!
 //! Before this test existed the image space was provisioned (`si_*` schema,

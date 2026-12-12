@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Route handlers. All DB access is per-request (`rusqlite::Connection` is
 //! `Send` but not `Sync`; WAL makes concurrent readers cheap).
 

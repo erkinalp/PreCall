@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Object storage for screenshots and audio segments.
 //!
 //! Layout: `{client_id}/{yyyy}/{mm}/{dd}/{token}.jpg` — matches the design's

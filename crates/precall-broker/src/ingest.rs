@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Per-connection ingestion: handshake → auth → channel dispatch → storage.
 
 use crate::auth::{AuthDecision, Authenticator};

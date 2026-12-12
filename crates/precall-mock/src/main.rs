@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! `precall-mock` — headless capture client for end-to-end testing.
 
 use clap::{Parser, Subcommand};

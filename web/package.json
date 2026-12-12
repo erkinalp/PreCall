@@ -2,7 +2,7 @@
   "name": "precall-web",
   "version": "0.1.0",
   "private": true,
-  "license": "GPL-2.0-only",
+  "license": "GPL-2.0-or-later",
   "type": "module",
   "scripts": {
     "dev": "vite",

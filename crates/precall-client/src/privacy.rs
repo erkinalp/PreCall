@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Privacy filtering — decisions happen BEFORE encoding so excluded
 //! content never reaches memory, let alone the wire.
 //!

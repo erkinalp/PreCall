@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! `precall-broker` — reverse-capture TLS listener + ingestion daemon.
 
 use clap::{Parser, Subcommand};
