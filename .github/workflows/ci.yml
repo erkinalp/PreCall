@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
+# SPDX-License-Identifier: GPL-2.0-or-later
 name: ci
 
 on:
@@ -20,6 +20,33 @@ jobs:
         run: cargo test --workspace
       - name: clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
+
+  # LiberNT consumes the client through the windows-gnu targets: it exports the
+  # Win32 ABI but ships no MSVC SDK or import libraries. Build-check both widths
+  # here, so a port regression is caught before it reaches that tree.
+  client-gnu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-gnu, i686-pc-windows-gnu
+          components: clippy
+      # cc-rs needs the cross gcc of each target for the C in the dependency
+      # graph; the Rust targets ship a CRT, not a compiler. NASM is for
+      # aws-lc-rs, which tokio-rustls' default feature still pulls even though
+      # rustls is configured for ring (see precall-broker/src/tls.rs).
+      - name: cross build tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            gcc-mingw-w64-x86-64 gcc-mingw-w64-i686 nasm
+      - name: cargo check (client + probe, 64-bit)
+        run: cargo check --locked --target x86_64-pc-windows-gnu -p precall-client -p precall-probe
+      - name: cargo check (client + probe, 32-bit)
+        run: cargo check --locked --target i686-pc-windows-gnu -p precall-client -p precall-probe
+      - name: clippy
+        run: cargo clippy --locked --target x86_64-pc-windows-gnu -p precall-client -p precall-probe -- -D warnings
 
   ai:
     runs-on: ubuntu-latest
