@@ -1,8 +1,13 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! Precall capture client — the agent that runs on the workstation.
 //!
+//! * `capture` — backend selection: DXGI Desktop Duplication when the system
+//!   has a usable one, GDI screen reads when it does not.
 //! * `dxgi` — Desktop Duplication API capture (what Terminal Services uses
 //!   for its graphics pipeline on Win8+).
+//! * `gdi` — composited screen reads, the backend of last resort.
+//! * `capabilities` — what this system actually implements, for the run log
+//!   and for `precall-probe`.
 //! * `audio` — WASAPI loopback audio, PCM16 for now.
 //! * `meta` — foreground-window metadata: title, bounds, process, AUMID,
 //!   browser URL (UI Automation), Explorer paths (ShellWindows).
@@ -16,8 +21,11 @@
 //! * `service` — Windows service host (SCM) wrapper.
 
 pub mod audio;
+pub mod capabilities;
+pub mod capture;
 pub mod config;
 pub mod dxgi;
+pub mod gdi;
 pub mod jpeg;
 pub mod meta;
 pub mod ocr;

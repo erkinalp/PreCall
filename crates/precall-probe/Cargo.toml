@@ -1,0 +1,11 @@
+[package]
+name = "precall-probe"
+description = "Reports which Windows 10/11 capture, OCR and metadata APIs this system implements"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+precall-client.workspace = true
+clap.workspace = true
+serde_json.workspace = true

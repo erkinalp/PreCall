@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! On-device OCR via `Windows.Media.Ocr` — the same WinRT engine Recall
 //! uses for Click-to-Do regions. Produces word-level `ScreenRegion` rows
 //! whose text lands in the FTS5 index server-side.
@@ -54,4 +54,17 @@ pub fn ocr_bgra(bgra: &[u8], width: u32, height: u32) -> Result<Vec<ScreenRegion
         }
     }
     Ok(regions)
+}
+
+/// How many recognizer languages this system offers.
+///
+/// `None` when no engine can be created at all — the distinction matters to
+/// `precall-probe`: an engine with zero languages and no engine are different
+/// failures, and only one of them is fixed by installing a language pack.
+pub fn languages() -> Option<usize> {
+    engine()?;
+    OcrEngine::AvailableRecognizerLanguages()
+        .ok()
+        .and_then(|v| v.Size().ok())
+        .map(|n| n as usize)
 }

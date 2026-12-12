@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: GPL-2.0-only
+// SPDX-License-Identifier: GPL-2.0-or-later
 //! DXGI Desktop Duplication — the same capture mechanism Terminal Services
 //! uses for session remoting. Runs on ONE dedicated thread (D3D11 objects
 //! are !Send); frames go out over a std::mpsc channel.
 
+use crate::capture::{Backend, CaptureFrame, FrameSource};
 use crate::ClientError;
-use std::sync::mpsc::{channel, Receiver};
 use windows::core::Interface;
 use windows::Win32::Graphics::Direct3D11::{
     D3D11CreateDevice, D3D11_CPU_ACCESS_READ, D3D11_MAP_READ, D3D11_MAPPED_SUBRESOURCE,
@@ -19,15 +19,6 @@ use windows::Win32::Graphics::Dxgi::{
     IDXGIOutputDuplication, IDXGIResource, DXGI_ERROR_WAIT_TIMEOUT, DXGI_OUTDUPL_FRAME_INFO,
 };
 use windows::Win32::Graphics::Direct3D::{D3D_DRIVER_TYPE_HARDWARE, D3D_FEATURE_LEVEL_11_0};
-
-/// A desktop frame straight off the GPU: tightly-packed BGRA + metadata.
-pub struct CaptureFrame {
-    pub bgra: Vec<u8>,
-    pub width: u32,
-    pub height: u32,
-    /// Dirty rect count from the frame info — 0 = unchanged desktop.
-    pub dirty_regions: u32,
-}
 
 /// Owns a duplication session for output `output_index` (0 = primary).
 pub struct Duplicator {
@@ -169,44 +160,77 @@ impl Duplicator {
     }
 }
 
-/// Spawn the capture thread. Sends `CaptureFrame`s whenever the desktop
-/// changes; reconnects duplication on AccessLost by recreating the session.
-pub fn spawn_capture(output_index: u32) -> Receiver<Result<CaptureFrame, ClientError>> {
-    let (tx, rx) = channel();
-    std::thread::Builder::new()
-        .name("precall-dxgi".into())
-        .spawn(move || {
-            let mut dup = match Duplicator::new(output_index) {
-                Ok(d) => d,
-                Err(e) => {
-                    let _ = tx.send(Err(e));
-                    return;
-                }
-            };
-            loop {
-                match dup.next_frame(100) {
-                    Ok(Some(f)) => {
-                        if tx.send(Ok(f)).is_err() {
-                            return;
-                        }
-                    }
-                    Ok(None) => {}
-                    Err(_e) => {
-                        // AccessLost / InvalidCall → recreate once; persistent
-                        // failure propagates and kills the thread.
-                        match Duplicator::new(output_index) {
-                            Ok(d) => {
-                                dup = d;
-                            }
-                            Err(e2) => {
-                                let _ = tx.send(Err(e2));
-                                return;
-                            }
-                        }
-                    }
-                }
+/// How long a fresh duplicator gets to publish its first frame.
+///
+/// Desktop Duplication always hands over the current desktop immediately after
+/// `DuplicateOutput`, so a duplicator that stays silent is not capturing: it is
+/// a declared-but-unimplemented interface, which is a real case on NT systems
+/// that are not Windows. Selection treats silence as "this path does not work
+/// here" instead of starting a client that heartbeats and captures nothing.
+const WARMUP_MS: u32 = 2000;
+
+/// The DXGI backend, as a [`FrameSource`].
+pub struct DxgiSource {
+    dup: Duplicator,
+    /// The frame the warm-up acquire produced, handed out first.
+    warm: Option<CaptureFrame>,
+}
+
+impl DxgiSource {
+    pub fn open(output_index: u32) -> Result<Self, ClientError> {
+        let mut dup = Duplicator::new(output_index)?;
+        match dup.next_frame(WARMUP_MS) {
+            Ok(Some(frame)) => Ok(Self { dup, warm: Some(frame) }),
+            Ok(None) => Err(ClientError::Config(format!(
+                "duplicator opened but published no frame within {WARMUP_MS} ms"
+            ))),
+            Err(e) => Err(e),
+        }
+    }
+}
+
+impl FrameSource for DxgiSource {
+    fn backend(&self) -> Backend {
+        Backend::Dxgi
+    }
+
+    fn width(&self) -> u32 {
+        self.dup.width()
+    }
+
+    fn height(&self) -> u32 {
+        self.dup.height()
+    }
+
+    fn next_frame(&mut self) -> Result<Option<CaptureFrame>, ClientError> {
+        if let Some(frame) = self.warm.take() {
+            return Ok(Some(frame));
+        }
+        self.dup.next_frame(100)
+    }
+}
+
+/// Size of the output DXGI would capture from, for diagnostics and probes.
+///
+/// Walks adapters rather than assuming adapter 0 drives a display: a laptop
+/// with the panel on the second adapter is ordinary, and a probe that reports
+/// the wrong desktop is worse than one that reports none.
+pub fn primary_output_size() -> Result<(u32, u32), ClientError> {
+    unsafe {
+        let factory: IDXGIFactory1 = CreateDXGIFactory1()?;
+        for i in 0.. {
+            let Ok(adapter) = factory.EnumAdapters1(i) else { break };
+            if let Ok(output) = adapter.EnumOutputs(0) {
+                let desc = output.GetDesc()?;
+                let w = (desc.DesktopCoordinates.right as i64
+                    - desc.DesktopCoordinates.left as i64)
+                    .max(0);
+                let h = (desc.DesktopCoordinates.bottom as i64
+                    - desc.DesktopCoordinates.top as i64)
+                    .max(0);
+                return Ok((w as u32, h as u32));
             }
-        })
-        .expect("spawn precall-dxgi");
-    rx
+        }
+        Err(ClientError::Config("no DXGI output".into()))
+    }
 }
